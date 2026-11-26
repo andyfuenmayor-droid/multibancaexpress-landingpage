@@ -727,7 +727,7 @@ html.dark .theme-toggle-btn .icon-moon { display: none; }
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: #0f172a;
+  background: var(--bg-subtle);
   overflow: hidden;
   cursor: pointer;
 }
@@ -1072,7 +1072,7 @@ html.dark .theme-toggle-btn .icon-moon { display: none; }
   position: relative;
   overflow: hidden;
   cursor: pointer;
-  background: #0f172a;
+  background: var(--bg-subtle);
   aspect-ratio: 16 / 9;
 }
 
