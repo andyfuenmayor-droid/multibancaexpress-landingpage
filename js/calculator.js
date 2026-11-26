@@ -18,8 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const labelMonthly = document.getElementById('label-monthly');
   const labelAnnual = document.getElementById('label-annual');
 
-  // Configuración de conexión con Supabase
-  const SUPABASE_REST_URL = 'https://envojryuxdmcamlolkgp.supabase.co/rest/v1/config_sistema?parametro=eq.planes_saas_catalogo&select=valor';
+  // Configuración de conexión con Backend PostgreSQL DigitalOcean
+  const SUPABASE_REST_URL = 'https://crm.multibancaexpress.com/rest/v1/config_sistema?parametro=eq.planes_saas_catalogo&select=valor';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVudm9qcnl1eGRtY2FtbG9sa2dwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIwNzY1NzMsImV4cCI6MjA4NzY1MjU3M30.0zGpypHi09GInBksu-zNAKi1k-cTHIBM39YrsEaamRc';
 
   // Planes oficiales por defecto
