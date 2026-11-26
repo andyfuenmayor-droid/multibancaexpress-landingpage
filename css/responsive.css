@@ -104,7 +104,7 @@
     top: 60px;
     left: 0;
     width: 100%;
-    background: rgba(15, 23, 42, 0.98);
+    background: var(--bg-nav-scrolled);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border-glass);
@@ -113,7 +113,7 @@
     gap: 14px;
     transform: translateY(-160%);
     transition: transform var(--transition-smooth);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+    box-shadow: var(--shadow-lg);
     max-height: calc(100vh - 65px);
     overflow-y: auto;
   }

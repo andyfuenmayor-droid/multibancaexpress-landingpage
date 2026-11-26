@@ -92,14 +92,14 @@ document.addEventListener('DOMContentLoaded', () => {
             : `(${extraAgencias} ag. adicionales sin costo extra)`;
           breakdownHtml = `Base $${effectiveBase} (hasta ${limitAgencias} ag. incluidas) + ${costPart} = <b>$${Math.round(subtotal)} USD/mes</b>`;
         } else {
-          breakdownHtml = `Base $${effectiveBase} (${agencias} de ${limitAgencias} agencias incluidas en el plan) = <b>$${Math.round(subtotal)} USD/mes</b> <span style="color: #4ade80; font-weight: 600;">(Sin costo adicional)</span>`;
+          breakdownHtml = `Base $${effectiveBase} (${agencias} de ${limitAgencias} agencias incluidas en el plan) = <b>$${Math.round(subtotal)} USD/mes</b> <span style="color: #059669; font-weight: 600;">(Sin costo adicional)</span>`;
         }
       } else {
         breakdownHtml = `Base $${effectiveBase} (${agencias} agencias • Sin límite de agencias) = <b>$${Math.round(subtotal)} USD/mes</b>`;
       }
 
       if (isAnnual) {
-        breakdownHtml += ` <br><span style="color: #4ade80;">✓ 15% Descuento Anual aplicado: <b>$${Math.round(finalTotal)} USD/mes</b></span>`;
+        breakdownHtml += ` <br><span style="color: #059669; font-weight: 600;">15% Descuento Anual aplicado: <b>$${Math.round(finalTotal)} USD/mes</b></span>`;
       }
       formulaBreakdown.innerHTML = breakdownHtml;
     }
@@ -129,17 +129,17 @@ document.addEventListener('DOMContentLoaded', () => {
           if (nextSubtotal <= subtotal) {
             // El usuario paga lo mismo o INCLUSO MENOS en el plan superior (caso de muchas agencias en plan básico)
             const diffAhorro = Math.round(subtotal - nextSubtotal);
-            const ahorroText = diffAhorro > 0 ? ` (¡Ahorras $${diffAhorro} USD/mes!)` : ' (Mismo costo mensual)';
+            const ahorroText = diffAhorro > 0 ? ` (Ahorras $${diffAhorro} USD/mes)` : ' (Mismo costo mensual)';
             recommendationBox.innerHTML = `
               <div class="recom-badge-row">
-                <span class="recom-title">💡 ¡Te conviene el Plan ${nextPlan.name}!</span>
+                <span class="recom-title">Te conviene el Plan ${nextPlan.name}</span>
                 <span class="recom-tag recom-tag-save">MÁXIMO VALOR</span>
               </div>
               <div class="recom-desc">
                 Con tus <b>${agencias} agencias</b>, en <b>${nextPlan.name}</b> pagarías solo <b>$${Math.round(nextFinal)} USD/mes</b>${ahorroText}, con hasta <b>${nextLimit} agencias incluidas</b> y <b>${nextPlan.modules}</b>.
               </div>
               <button type="button" class="btn-upgrade-recom" onclick="window.setCalculatorPlan('${nextKey}')">
-                ⚡ Cambiar a Plan ${nextPlan.name}
+                Cambiar a Plan ${nextPlan.name}
               </button>
             `;
           } else {
@@ -147,14 +147,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const diffExtra = Math.round(nextSubtotal - subtotal);
             recommendationBox.innerHTML = `
               <div class="recom-badge-row">
-                <span class="recom-title">💡 ¿Consideraste el Plan ${nextPlan.name}?</span>
+                <span class="recom-title">¿Consideraste el Plan ${nextPlan.name}?</span>
                 <span class="recom-tag recom-tag-upgrade">UPGRADE RECOMENDADO</span>
               </div>
               <div class="recom-desc">
                 Por solo <b>+$${diffExtra} USD/mes adicionales</b> das el salto al <b>Plan ${nextPlan.name}</b>: obtienes hasta <b>${nextLimit} agencias incluidas</b> y <b>${nextPlan.modules}</b>.
               </div>
               <button type="button" class="btn-upgrade-recom" onclick="window.setCalculatorPlan('${nextKey}')">
-                🚀 Subir a Plan ${nextPlan.name}
+                Subir a Plan ${nextPlan.name}
               </button>
             `;
           }
@@ -164,14 +164,14 @@ document.addEventListener('DOMContentLoaded', () => {
           const pct = limitAgencias > 0 ? Math.min(100, Math.round((agencias / limitAgencias) * 100)) : 100;
           recommendationBox.innerHTML = `
             <div class="recom-badge-row">
-              <span class="recom-title">✅ Plan Ideal para tu Red</span>
+              <span class="recom-title">Plan Ideal para tu Red</span>
               <span class="recom-tag recom-tag-optimal">${pct}% Capacidad</span>
             </div>
             <div class="recom-desc">
               Utilizas <b>${agencias} de ${limitAgencias} agencias</b> incluidas en tu plan. Tienes <b>${planInfo.modules}</b> activos y soporte prioritario garantizado.
             </div>
             <div class="recom-progress-bar-bg">
-              <div class="recom-progress-bar-fill" style="width: ${pct}%; background: #4ade80;"></div>
+              <div class="recom-progress-bar-fill" style="width: ${pct}%; background: #10b981;"></div>
             </div>
           `;
         }
@@ -181,14 +181,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const pct = limitAgencias > 0 ? Math.min(100, Math.round((agencias / limitAgencias) * 100)) : 100;
         recommendationBox.innerHTML = `
           <div class="recom-badge-row">
-            <span class="recom-title">👑 Máxima Cobertura Empresarial</span>
+            <span class="recom-title">Máxima Cobertura Empresarial</span>
             <span class="recom-tag recom-tag-elite">PLAN TOP</span>
           </div>
           <div class="recom-desc">
             Disfrutas del <b>100% del sistema (23/23 módulos)</b>: Auditoría Híbrida Oficial vs Taquilla, Gastos Administrativos y capacidad para hasta <b>${limitAgencias} agencias</b>.
           </div>
           <div class="recom-progress-bar-bg">
-            <div class="recom-progress-bar-fill" style="width: ${pct}%; background: #a78bfa;"></div>
+            <div class="recom-progress-bar-fill" style="width: ${pct}%; background: #818cf8;"></div>
           </div>
         `;
       }
@@ -345,11 +345,11 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (val.includes('profesional') || val.includes('pro')) {
           const lim = PLAN_RATES.profesional.pointLimit && PLAN_RATES.profesional.pointLimit > 0 ? `hasta ${PLAN_RATES.profesional.pointLimit} ag.` : 'ilimitado';
           const pto = PLAN_RATES.profesional.perPoint > 0 ? ` / +$${PLAN_RATES.profesional.perPoint} pto adicional` : '';
-          opt.textContent = `Plan Profesional ($${PLAN_RATES.profesional.base} - ${lim}${pto}) ⭐`;
+          opt.textContent = `Plan Profesional ($${PLAN_RATES.profesional.base} - ${lim}${pto})`;
         } else if (val.includes('elite')) {
           const lim = PLAN_RATES.elite.pointLimit && PLAN_RATES.elite.pointLimit > 0 ? `hasta ${PLAN_RATES.elite.pointLimit} ag.` : 'ilimitado';
           const pto = PLAN_RATES.elite.perPoint > 0 ? ` / +$${PLAN_RATES.elite.perPoint} pto adicional` : '';
-          opt.textContent = `Plan Elite Enterprise ($${PLAN_RATES.elite.base} - ${lim}${pto}) 🏆`;
+          opt.textContent = `Plan Elite Enterprise ($${PLAN_RATES.elite.base} - ${lim}${pto})`;
         }
       }
     };

@@ -3,6 +3,26 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  // 0. Theme Toggle (Light Neo-Banking default + Executive Dark Mode)
+  const themeToggleBtn = document.getElementById('theme-toggle-btn');
+  const rootHtml = document.documentElement;
+  const applyTheme = (theme) => {
+    rootHtml.classList.remove('light', 'dark');
+    rootHtml.classList.add(theme);
+    try { localStorage.setItem('mb_landing_theme', theme); } catch (e) {}
+  };
+  try {
+    const saved = localStorage.getItem('mb_landing_theme');
+    applyTheme(saved === 'dark' ? 'dark' : 'light');
+  } catch (e) {
+    applyTheme('light');
+  }
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      applyTheme(rootHtml.classList.contains('dark') ? 'light' : 'dark');
+    });
+  }
+
   // 1. Sticky Navbar on Scroll
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {

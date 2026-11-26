@@ -28,9 +28,9 @@ window.openRegistrationModal = (preselectedPlan = 'Profesional', preselectedPoin
   }
 
   if (modalTitle && modalSubtitle && submitBtn) {
-    modalTitle.innerHTML = `📋 Registrarse - <span style="color: #10b981;">${preselectedPlan}</span>`;
+    modalTitle.innerHTML = `Registrarse - <span style="color: var(--primary);">${preselectedPlan}</span>`;
     modalSubtitle.innerText = 'Completa tus datos para registrar tu negocio y activar tu acceso de inmediato.';
-    submitBtn.innerHTML = '🚀 Completar Registro y Activar en WhatsApp';
+    submitBtn.innerHTML = 'Completar Registro y Activar en WhatsApp';
   }
 
   if (modal) {
@@ -69,7 +69,7 @@ window.closeDemoModal = () => {
 };
 
 // Toast Notification
-window.showToast = (message, icon = '✅') => {
+window.showToast = (message, type = 'success') => {
   let container = document.getElementById('toast-container');
   if (!container) {
     container = document.createElement('div');
@@ -80,7 +80,8 @@ window.showToast = (message, icon = '✅') => {
 
   const toast = document.createElement('div');
   toast.className = 'toast';
-  toast.innerHTML = `<span style="font-size: 1.2rem;">${icon}</span> <span>${message}</span>`;
+  const dotColor = type === 'warn' ? '#d97706' : '#10b981';
+  toast.innerHTML = `<span style="width:8px;height:8px;border-radius:9999px;background:${dotColor};flex-shrink:0;"></span> <span>${message}</span>`;
   container.appendChild(toast);
 
   setTimeout(() => {
@@ -118,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Función genérica para procesar registro
   const processRegistration = async ({ name, business, phone, email, pointsRaw, plan, state, address, submitBtn, isModal = false }) => {
     if (!name || !phone || !business) {
-      window.showToast('Por favor completa todos los campos requeridos (*)', '⚠️');
+      window.showToast('Por favor completa todos los campos requeridos (*)', 'warn');
       return;
     }
 
@@ -130,7 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const originalBtnText = submitBtn.innerHTML;
     submitBtn.disabled = true;
-    submitBtn.innerHTML = '⏳ Guardando expediente...';
+    submitBtn.innerHTML = 'Guardando expediente...';
 
     // 1. Guardar en LocalStorage
     try {
@@ -155,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
         })
       });
       if (response.ok) {
-        window.showToast('¡Registro guardado con éxito en el sistema!', '🎉');
+        window.showToast('Registro guardado con éxito en el sistema', 'success');
       }
     } catch (dbErr) {
       console.error('Error enviando lead a Supabase:', dbErr);
@@ -176,8 +177,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 _Generado automáticamente desde multibancaexpress.com_`;
 
-    submitBtn.innerHTML = '✅ Expediente Creado';
-    window.showToast('Redirigiendo a WhatsApp para activación...', '📱');
+    submitBtn.innerHTML = 'Expediente Creado';
+    window.showToast('Redirigiendo a WhatsApp para activación...', 'success');
 
     setTimeout(() => {
       if (isModal) window.closeDemoModal();

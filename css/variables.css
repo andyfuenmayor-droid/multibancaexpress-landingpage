@@ -1,68 +1,130 @@
 /* ==========================================================================
-   DESIGN TOKENS & SYSTEM VARIABLES - OPERADORA SAAS
+   DESIGN TOKENS & SYSTEM VARIABLES - MULTIBANCA EXPRESS (NEO-BANKING)
+   Light Mode Default (#F5F7FA) + Executive Dark Mode (html.dark)
    ========================================================================== */
 
-:root {
-  /* Color Palette */
-  --bg-dark-base: #070b14;
-  --bg-dark-surface: #0f172a;
-  --bg-dark-elevated: #1e293b;
-  --bg-card: rgba(30, 41, 59, 0.45);
-  --bg-card-hover: rgba(51, 65, 85, 0.55);
-  --bg-glass-input: rgba(15, 23, 42, 0.6);
+:root,
+html.light {
+  color-scheme: light;
 
-  /* Primary Brand (Emerald Green) */
-  --primary: #02ab21;
-  --primary-glow: rgba(2, 171, 33, 0.35);
-  --primary-glow-subtle: rgba(2, 171, 33, 0.12);
-  --primary-light: #22c55e;
-  --primary-dark: #02851a;
-  --primary-gradient: linear-gradient(135deg, #02ab21 0%, #10b981 100%);
-  --primary-gradient-subtle: linear-gradient(135deg, rgba(2, 171, 33, 0.15) 0%, rgba(16, 185, 129, 0.05) 100%);
+  /* Base Surfaces (Light Mode Default) */
+  --bg-dark-base: #f5f7fa;
+  --bg-dark-surface: #ffffff;
+  --bg-dark-elevated: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
+  --bg-glass-input: #ffffff;
+  --bg-nav: rgba(255, 255, 255, 0.88);
+  --bg-nav-scrolled: rgba(255, 255, 255, 0.96);
+  --bg-subtle: #f1f5f9;
+  --bg-section-alt: #eef2f6;
+  --bg-frame: #0f172a;
 
-  /* Accent Colors */
-  --accent-cyan: #06b6d4;
-  --accent-cyan-glow: rgba(6, 182, 212, 0.3);
-  --accent-purple: #8b5cf6;
-  --accent-amber: #f59e0b;
-  --accent-rose: #f43f5e;
-  --accent-gradient: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+  /* Primary Corporate Brand (Cobalt / Indigo) */
+  --primary: #4f46e5;
+  --primary-glow: rgba(79, 70, 229, 0.22);
+  --primary-glow-subtle: rgba(79, 70, 229, 0.08);
+  --primary-light: #4f46e5;
+  --primary-dark: #4338ca;
+  --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+  --primary-gradient-subtle: linear-gradient(135deg, rgba(79, 70, 229, 0.08) 0%, rgba(37, 99, 235, 0.04) 100%);
+  --hero-midnight: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0f172a 100%);
+
+  /* Semantic Status Accents */
+  --accent-emerald: #059669;
+  --accent-emerald-bg: rgba(16, 185, 129, 0.1);
+  --accent-emerald-border: rgba(16, 185, 129, 0.28);
+  --accent-cyan: #2563eb;
+  --accent-cyan-glow: rgba(37, 99, 235, 0.18);
+  --accent-purple: #6366f1;
+  --accent-amber: #d97706;
+  --accent-rose: #e11d48;
+  --accent-rose-bg: rgba(244, 63, 94, 0.08);
+  --accent-rose-border: rgba(244, 63, 94, 0.24);
+  --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
 
   /* Text & Contrast */
-  --text-pure: #ffffff;
-  --text-main: #f8fafc;
-  --text-secondary: #94a3b8;
+  --text-pure: #0f172a;
+  --text-main: #1e293b;
+  --text-secondary: #475569;
   --text-muted: #64748b;
   --text-dark: #0f172a;
 
-  /* Glassmorphism & Borders */
-  --border-glass: rgba(255, 255, 255, 0.08);
-  --border-glass-hover: rgba(255, 255, 255, 0.18);
-  --border-glass-active: rgba(2, 171, 33, 0.5);
-  --blur-glass: 16px;
-  --blur-heavy: 24px;
+  /* Hairline Borders */
+  --border-glass: rgba(226, 232, 240, 0.95);
+  --border-glass-hover: #cbd5e1;
+  --border-glass-active: rgba(79, 70, 229, 0.45);
+  --blur-glass: 14px;
+  --blur-heavy: 20px;
 
-  /* Shadows */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 35px var(--primary-glow);
-  --shadow-glow-cyan: 0 0 35px var(--accent-cyan-glow);
+  /* Elevation Shadows */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.09), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --shadow-glow: 0 8px 24px rgba(79, 70, 229, 0.22);
+  --shadow-glow-cyan: 0 8px 24px rgba(37, 99, 235, 0.18);
 
   /* Typography */
-  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Spacing & Sizes */
+  /* Spacing & Radii */
   --container-max-w: 1240px;
-  --radius-sm: 8px;
+  --radius-sm: 10px;
   --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
   --radius-full: 9999px;
 
   /* Transitions */
-  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-fast: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-bounce: 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --bg-dark-base: #09090b;
+  --bg-dark-surface: #111113;
+  --bg-dark-elevated: #18181b;
+  --bg-card: rgba(24, 24, 27, 0.82);
+  --bg-card-hover: rgba(39, 39, 42, 0.9);
+  --bg-glass-input: rgba(24, 24, 27, 0.92);
+  --bg-nav: rgba(9, 9, 11, 0.88);
+  --bg-nav-scrolled: rgba(9, 9, 11, 0.96);
+  --bg-subtle: rgba(255, 255, 255, 0.04);
+  --bg-section-alt: rgba(24, 24, 27, 0.48);
+  --bg-frame: #09090b;
+
+  --primary: #6366f1;
+  --primary-glow: rgba(99, 102, 241, 0.28);
+  --primary-glow-subtle: rgba(99, 102, 241, 0.14);
+  --primary-light: #818cf8;
+  --primary-dark: #4f46e5;
+  --primary-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  --primary-gradient-subtle: linear-gradient(135deg, rgba(99, 102, 241, 0.16) 0%, rgba(37, 99, 235, 0.08) 100%);
+
+  --accent-emerald: #10b981;
+  --accent-emerald-bg: rgba(16, 185, 129, 0.14);
+  --accent-emerald-border: rgba(16, 185, 129, 0.32);
+  --accent-cyan: #60a5fa;
+  --accent-rose: #fb7185;
+  --accent-rose-bg: rgba(244, 63, 94, 0.12);
+  --accent-rose-border: rgba(244, 63, 94, 0.28);
+
+  --text-pure: #fafafa;
+  --text-main: #e4e4e7;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --border-glass-hover: rgba(255, 255, 255, 0.2);
+  --border-glass-active: rgba(99, 102, 241, 0.5);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.65);
+  --shadow-glow: 0 10px 28px rgba(99, 102, 241, 0.3);
 }
